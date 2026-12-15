@@ -60,6 +60,25 @@ public class InorderTraversal {
         postorder(root.right);
         System.out.print(root.data + " ");
     }
+    static void levelorder(TreeNode root){
+        if(root==null){
+            return;
+        }
+        Queue<TreeNode> q=new LinkedList<>();
+        q.add(root);
+        while(!q.isEmpty()){
+            TreeNode temp=q.poll();
+            System.out.print(temp.data+ " ");
+            if(temp.left!=null){
+                q.add(temp.left);
+            }
+            if(temp.right!=null){
+                q.add(temp.right);
+            }
+
+        }
+
+    }
 
     public static void main(String[] args) {
 
@@ -73,7 +92,8 @@ public class InorderTraversal {
             System.out.println("1. INORDER TRAVERSAL");
             System.out.println("2. PREORDER TRAVERSAL");
             System.out.println("3. POSTORDER TRAVERSAL");
-            System.out.println("4. EXIT");
+            System.out.println("4. LEVELORDER TRAVERSAL");
+            System.out.println("5. EXIT");
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
@@ -97,15 +117,21 @@ public class InorderTraversal {
                     postorder(root);
                     System.out.println();
                     break;
-
                 case 4:
+                    System.out.print("level order: ");
+                    levelorder(root);
+                    System.out.println();
+                    break;
+
+                case 5:
                     System.out.println("Exiting...");
                     break;
+
 
                 default:
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 4);
+        } while (choice != 5);
     }
 }
